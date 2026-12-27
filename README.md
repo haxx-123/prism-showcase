@@ -62,7 +62,7 @@ The Windows Electron shell stores signing keys in the computer's security chip (
 
 Prism is a solo, closed-source project under ongoing development. Product direction, domain rules, architecture boundaries, and acceptance testing are led by the author; code implementation is done with AI coding tools (Gemini, Codex, and Claude).
 
-Two companion local tools were built alongside Prism to keep multi-agent work from drifting (separate showcase repositories):
+Two companion local tools were built alongside Prism to keep multi-agent work from drifting:
 
-- `agent-relay` — Local MCP message bus, desktop console, turn circuit breaker, and zero-priming blind review across coding agents.
-- `agent-memory` — Dependency-graph project memory with importance/care approval ledgers, pre-edit hooks, and a recurring-incident tracker.
+- [agent-relay](https://github.com/haxx-123/agent-relay-showcase) — Local MCP message bus, desktop console, turn circuit breaker, and zero-priming blind review across coding agents.
+- [agent-memory](https://github.com/haxx-123/agent-memory-showcase) — Dependency-graph project memory with importance/care approval ledgers, pre-edit hooks, and a recurring-incident tracker.
