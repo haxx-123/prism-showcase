@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 636" width="1120" height="636" role="img" aria-label="棱镜 Prism 系统架构图">
+  <defs>
+    <style>
+      .font { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+      .title { font-size: 20px; font-weight: 500; fill: #F1E9DD; letter-spacing: 0.4px; }
+      .group-lbl { font-size: 11px; font-weight: 600; fill: #8E877E; letter-spacing: 0.8px; }
+      .box-title { font-size: 14px; font-weight: 600; fill: #F1E9DD; }
+      .box-sub { font-size: 11.5px; fill: #8E877E; }
+      .bullet { font-size: 12px; fill: #C4BCAF; }
+      .legend { font-size: 11.5px; fill: #A8A095; }
+      .lane-title-g { font-size: 11px; font-weight: 600; fill: #71CD76; letter-spacing: 0.6px; }
+      .lane-title-a { font-size: 11px; font-weight: 600; fill: #F99B44; letter-spacing: 0.6px; }
+      .chip-text { font-size: 12px; fill: #E6DFD3; }
+      .arrow-lbl { font-size: 10.5px; fill: #8ECBFF; }
+      .seam-lbl { font-size: 10px; fill: #62BAFF; letter-spacing: 0.4px; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#62BAFF"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#71CD76"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#F99B44"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="1119" height="635" rx="14" fill="#11100F" stroke="#2B2825" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="36" y="44" class="font title">棱镜 Prism · 系统架构</text>
+  <!-- 7-segment spectrum signature rule -->
+  <g transform="translate(36, 55)">
+    <rect x="0"   y="0" width="18" height="2" fill="#ff8b7f"/>
+    <rect x="18"  y="0" width="18" height="2" fill="#f99b44"/>
+    <rect x="36"  y="0" width="18" height="2" fill="#d2b223"/>
+    <rect x="54"  y="0" width="18" height="2" fill="#71cd76"/>
+    <rect x="72"  y="0" width="18" height="2" fill="#00d1d2"/>
+    <rect x="90"  y="0" width="18" height="2" fill="#62baff"/>
+    <rect x="108" y="0" width="18" height="2" fill="#cb9aff"/>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(650, 38)">
+    <line x1="0" y1="0" x2="22" y2="0" stroke="#62BAFF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+    <text x="30" y="4" class="font legend">同步读写</text>
+
+    <line x1="120" y1="0" x2="142" y2="0" stroke="#71CD76" stroke-width="1.6" marker-end="url(#arr-green)"/>
+    <text x="150" y="4" class="font legend">库主动推送</text>
+
+    <line x1="252" y1="0" x2="274" y2="0" stroke="#F99B44" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+    <text x="282" y="4" class="font legend">静态演示回放</text>
+  </g>
+
+  <!-- ==================== COLUMN 1: CLIENTS ==================== -->
+  <rect x="36" y="84" width="212" height="332" rx="10" fill="#161513" stroke="#292623" stroke-width="1"/>
+  <text x="50" y="106" class="font group-lbl">1 · 客户端</text>
+
+  <!-- Web App -->
+  <rect x="50" y="120" width="184" height="132" rx="8" fill="#1D1B19" stroke="#33302C" stroke-width="1"/>
+  <text x="64" y="144" class="font box-title">网页端</text>
+  <text x="64" y="161" class="font box-sub">React · Vite · Service Worker</text>
+  <text x="64" y="187" class="font bullet">· 本地缓存与后台自动换版</text>
+  <text x="64" y="207" class="font bullet">· 按单元格局部更新画面</text>
+  <text x="64" y="227" class="font bullet">· 逐请求设备密钥签名</text>
+
+  <!-- Desktop Shell -->
+  <rect x="50" y="268" width="184" height="132" rx="8" fill="#1D1B19" stroke="#33302C" stroke-width="1"/>
+  <text x="64" y="292" class="font box-title">Windows 桌面壳</text>
+  <text x="64" y="309" class="font box-sub">Electron 薄壳</text>
+  <text x="64" y="335" class="font bullet">· 安全芯片 / 系统钥匙库</text>
+  <text x="64" y="355" class="font bullet">· 并排自更新与启动失败回退</text>
+  <text x="64" y="375" class="font bullet">· 档案独立多窗口浏览</text>
+
+  <!-- ==================== COLUMN 2: EDGE & APP SERVER ==================== -->
+  <rect x="296" y="84" width="228" height="332" rx="10" fill="#161513" stroke="#292623" stroke-width="1"/>
+  <text x="310" y="106" class="font group-lbl">2 · 边缘与应用服务器</text>
+
+  <!-- Nginx -->
+  <rect x="310" y="120" width="200" height="94" rx="8" fill="#1D1B19" stroke="#33302C" stroke-width="1"/>
+  <text x="324" y="144" class="font box-title">Nginx 静态边缘</text>
+  <text x="324" y="170" class="font bullet">· 静态资源与入口页直答</text>
+  <text x="324" y="190" class="font bullet">· 只读演示 /demo/ 快照</text>
+
+  <!-- App Server -->
+  <rect x="310" y="230" width="200" height="170" rx="8" fill="#1D1B19" stroke="#33302C" stroke-width="1"/>
+  <text x="324" y="254" class="font box-title">应用服务器（BFF）</text>
+  <text x="324" y="271" class="font box-sub">Node · 本机 SQLite 会话</text>
+  <text x="324" y="297" class="font bullet">· 不透明会话 Cookie</text>
+  <text x="324" y="317" class="font bullet">· 功能级能力粗筛</text>
+  <text x="324" y="337" class="font bullet">· 请求验签、限流与绊线</text>
+  <text x="324" y="357" class="font bullet">· 在线推送线（/bff/push）</text>
+  <text x="324" y="377" class="font bullet">· 只转发用户 JWT，不提权</text>
+
+  <!-- ==================== COLUMN 3 & 4: IDENTITY & SOFT-SPLIT DB ==================== -->
+  <rect x="572" y="84" width="512" height="332" rx="10" fill="#161513" stroke="#292623" stroke-width="1"/>
+  <text x="586" y="106" class="font group-lbl">3 &amp; 4 · 认证与数据库（逻辑软拆）</text>
+
+  <!-- Identity Service -->
+  <rect x="586" y="120" width="224" height="82" rx="8" fill="#1D1B19" stroke="#33302C" stroke-width="1"/>
+  <text x="600" y="144" class="font box-title">人员服务器（authd）</text>
+  <text x="600" y="168" class="font bullet">· 密码、验证码与通行密钥</text>
+  <text x="600" y="188" class="font bullet">· 高危二次确认与账号冻结</text>
+
+  <!-- People Side -->
+  <rect x="586" y="218" width="224" height="182" rx="8" fill="#1D1B19" stroke="#3B4E61" stroke-width="1"/>
+  <text x="600" y="242" class="font box-title">人员库侧（核膜第一关）</text>
+  <text x="600" y="259" class="font box-sub">PostgreSQL · 关系与可见范围</text>
+  <text x="600" y="285" class="font bullet">· 组织与门店实时成员关系</text>
+  <text x="600" y="305" class="font bullet">· 可见范围与字段遮蔽规则</text>
+  <text x="600" y="325" class="font bullet">· 逐层缩小范围生成推送名单</text>
+  <text x="600" y="345" class="font bullet">· 无权对象统一答“找不到”</text>
+  <text x="600" y="365" class="font bullet">· 权限变化主动推应用服务器</text>
+
+  <!-- Vertical Soft-Split Seam -->
+  <line x1="827" y1="124" x2="827" y2="398" stroke="#62BAFF" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+  <rect x="814" y="148" width="26" height="62" rx="4" fill="#161513"/>
+  <text x="827" y="175" text-anchor="middle" class="font seam-lbl" transform="rotate(-90 827 179)">切分接口</text>
+
+  <!-- Business Side -->
+  <rect x="844" y="120" width="226" height="280" rx="8" fill="#1D1B19" stroke="#33302C" stroke-width="1"/>
+  <text x="858" y="144" class="font box-title">业务库侧（核膜第二关）</text>
+  <text x="858" y="161" class="font box-sub">PostgreSQL · 只判业务规则</text>
+  <text x="858" y="191" class="font bullet">· 唯一计价与结算函数</text>
+  <text x="858" y="215" class="font bullet">· 固定顺序库存行锁防死锁</text>
+  <text x="858" y="239" class="font bullet">· 流程模板保存前死锁核验</text>
+  <text x="858" y="263" class="font bullet">· 全主体统一编号与审计</text>
+  <text x="858" y="287" class="font bullet">· 按门店时区算营业日</text>
+  <text x="858" y="311" class="font bullet">· 写入提交时发出属性变更</text>
+  <text x="858" y="346" class="font box-sub">调用方无表直连权限，全部</text>
+  <text x="858" y="363" class="font box-sub">读写必须经过读取门与写入门。</text>
+
+  <!-- ==================== SYNC ARROWS ==================== -->
+  <!-- Clients -> Edge/Nginx -->
+  <line x1="234" y1="168" x2="306" y2="168" stroke="#62BAFF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="270" y="160" text-anchor="middle" class="font arrow-lbl">静态资源</text>
+
+  <!-- Clients -> App Server -->
+  <path d="M 234 222 L 266 222 L 266 314 L 306 314" fill="none" stroke="#62BAFF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <line x1="234" y1="334" x2="266" y2="334" stroke="#62BAFF" stroke-width="1.6"/>
+  <line x1="266" y1="314" x2="266" y2="334" stroke="#62BAFF" stroke-width="1.6"/>
+  <text x="286" y="305" text-anchor="middle" class="font arrow-lbl">接口</text>
+
+  <!-- App Server -> Identity Service -->
+  <path d="M 510 264 L 542 264 L 542 162 L 582 162" fill="none" stroke="#62BAFF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="546" y="152" text-anchor="middle" class="font arrow-lbl">认证</text>
+
+  <!-- App Server -> People Side -->
+  <line x1="510" y1="314" x2="582" y2="314" stroke="#62BAFF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+  <text x="546" y="305" text-anchor="middle" class="font arrow-lbl">读写请求</text>
+
+  <!-- People Side -> Business Side -->
+  <line x1="810" y1="314" x2="840" y2="314" stroke="#62BAFF" stroke-width="1.6" marker-end="url(#arr-blue)"/>
+
+  <!-- ==================== LANE A: LIVE PUSH ==================== -->
+  <rect x="36" y="438" width="1048" height="80" rx="10" fill="#141A15" stroke="#253A28" stroke-width="1"/>
+  <text x="52" y="460" class="font lane-title-g">库主动推送链路  ·  应用服务器不回头查库</text>
+
+  <rect x="52"  y="472" width="218" height="32" rx="6" fill="#1B241D" stroke="#2E4A33" stroke-width="1"/>
+  <text x="161" y="492" text-anchor="middle" class="font chip-text">业务库侧发出属性变更（旧 → 新）</text>
+
+  <line x1="270" y1="488" x2="306" y2="488" stroke="#71CD76" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <rect x="310" y="472" width="234" height="32" rx="6" fill="#1B241D" stroke="#2E4A33" stroke-width="1"/>
+  <text x="427" y="492" text-anchor="middle" class="font chip-text">人员库侧按可见范围生成名单</text>
+
+  <line x1="544" y1="488" x2="580" y2="488" stroke="#71CD76" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <rect x="584" y="472" width="218" height="32" rx="6" fill="#1B241D" stroke="#2E4A33" stroke-width="1"/>
+  <text x="693" y="492" text-anchor="middle" class="font chip-text">NOTIFY 交应用服务器推送在线端</text>
+
+  <line x1="802" y1="488" x2="838" y2="488" stroke="#71CD76" stroke-width="1.5" marker-end="url(#arr-green)"/>
+
+  <rect x="842" y="472" width="226" height="32" rx="6" fill="#1B241D" stroke="#2E4A33" stroke-width="1"/>
+  <text x="955" y="492" text-anchor="middle" class="font chip-text">前端核对旧值原地改（断档重读）</text>
+
+  <!-- ==================== LANE B: STATIC DEMO ==================== -->
+  <rect x="36" y="534" width="1048" height="80" rx="10" fill="#1A1713" stroke="#3F301B" stroke-width="1"/>
+  <text x="52" y="556" class="font lane-title-a">公开只读网页演示  ·  零穿透真实数据库</text>
+
+  <rect x="52"  y="568" width="298" height="32" rx="6" fill="#231E17" stroke="#503C21" stroke-width="1"/>
+  <text x="201" y="588" text-anchor="middle" class="font chip-text">离线探索器逛真演示店、录下请求与回复</text>
+
+  <line x1="350" y1="584" x2="392" y2="584" stroke="#F99B44" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+
+  <rect x="396" y="568" width="310" height="32" rx="6" fill="#231E17" stroke="#503C21" stroke-width="1"/>
+  <text x="551" y="588" text-anchor="middle" class="font chip-text">打包成不可变 /demo/&lt;发版号&gt;/ 静态文件</text>
+
+  <line x1="706" y1="584" x2="748" y2="584" stroke="#F99B44" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-amber)"/>
+
+  <rect x="752" y="568" width="316" height="32" rx="6" fill="#231E17" stroke="#503C21" stroke-width="1"/>
+  <text x="910" y="588" text-anchor="middle" class="font chip-text">浏览器在前端拦截回放读请求、挡住写操作</text>
+</svg>
